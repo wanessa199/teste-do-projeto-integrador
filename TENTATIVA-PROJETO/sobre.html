@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre - Guardiãs das Águas</title>
+  <link rel="stylesheet" href="./css/style.css">
+  
+
+  <!-- Leaflet.js para o mapa -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">💧 Guardiãs das Águas</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="sobre.html">Sobre</a></li>
+      <li><a href="educacao.html">Educação Ambiental</a></li>
+      <li><a href="agenda.html">Agenda</a></li>
+      <li><a href="noticias.html">Notícias</a></li>
+      <li><a href="canais.html">Canais de Apoio</a></li>
+      <li><a href="contato.html">Contato</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+<section>
+  <h1>Sobre o Guardiãs das Águas</h1>
+  <p>O projeto Guardiãs das Águas promove a educação ambiental, focando em saneamento básico, recursos hídricos e protagonismo feminino em escolas e comunidades do Brasil. Nosso objetivo é formar jovens e comunidades conscientes sobre a importância da preservação da água e do meio ambiente.</p>
+</section>
+
+
+<section>
+  <h2>Equipe do Projeto</h2>
+  <div class="mvv">
+    <div class="card">
+      <img src="img/wanessa.jpg" alt="Coordenadora Wanessa" style="width:100%; border-radius:10px;">
+      <h3>Wanessa Monteiro</h3>
+      <p>Coordenadora</p>
+    </div>
+    <div class="card">
+      <img src="img/juliaa.jpg" alt="Educadora Julia" style="width:100%; border-radius:10px;">
+      <h3>Julia Rita</h3>
+      <p>Educadora Ambiental</p>
+    </div>
+    <div class="card">
+      <img src="img/victor.jpg" alt="Comunicação Victor" style="width:100%; border-radius:10px;">
+      <h3>Victor Santos</h3>
+      <p>Comunicação</p>
+    </div>
+  </div>
+</section>
+
+
+<section>
+  <h2>Cidades Participantes</h2>
+  <div id="map" style="height:400px;"></div>
+  <p>Juazeiro do Norte/CE, Aracaju/SE, Cuiabá/MT, Rio Grande/RS, Uberaba/MG, Uberlândia/MG</p>
+</section>
+
+
+<footer>
+  <p> 2025 Guardiãs das Águas | Todos os direitos reservados</p>
+</footer>
+
+<script>
+  var map = L.map('map').setView([-15.7801, -47.9292], 4); 
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap'
+  }).addTo(map);
+
+  var cidades = [
+    {name: "Juazeiro do Norte/CE", coords: [-7.2139, -39.3157]},
+    {name: "Aracaju/SE", coords: [-10.9472, -37.0731]},
+    {name: "Cuiabá/MT", coords: [-15.6010, -56.0970]},
+    {name: "Rio Grande/RS", coords: [-32.0367, -52.0998]},
+    {name: "Uberaba/MG", coords: [-19.7476, -47.9382]},
+    {name: "Uberlândia/MG", coords: [-18.9186, -48.2772]}
+  ];
+
+  cidades.forEach(c => {
+    L.marker(c.coords).addTo(map).bindPopup(c.name);
+  });
+</script>
+
+<script src="./js/script.js"></script>
+</body>
+</html>
